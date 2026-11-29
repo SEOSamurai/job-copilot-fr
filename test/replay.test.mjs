@@ -11,7 +11,7 @@ import { runJob } from '../worker/run-job.mjs';
 import { createReplayQuery, validateReplay, offerFingerprint, ReplayError } from '../worker/replay.mjs';
 
 const OFFRE = 'Chargé·e de communication, Acme (Lyon). Missions : réseaux sociaux, newsletter.';
-const TOOLS_VERSION = '0.4.0';
+const TOOLS_VERSION = '0.5.0';
 
 async function tempProject() {
   const dir = await mkdtemp(join(tmpdir(), 'jfa-replay-'));
@@ -39,6 +39,15 @@ const appendStep = {
   input: { date: '2026-11-18', entreprise: 'Acme', poste: 'Chargé·e de communication', statut: 'évaluée' },
 };
 
+// Rapport portant le score : sans lui, generate_pdf refuse (Codex 22).
+const reportStep = (score = '4.2') => ({
+  tool: 'mcp__jfa__save_report',
+  input: { filename: 'acme-chargee-de-communication', content: `# Acme
+
+## Score final : ${score}/5.0 — Grade B
+` },
+});
+
 async function run(root, r) {
   return runJob({ offerText: OFFRE, profile: 'alice', projectRoot: root, _query: createReplayQuery(r, { offerText: OFFRE }) });
 }
@@ -59,6 +68,7 @@ test('rejeu: un outil jfa rejoué écrit vraiment dans le tracker du profil', as
 test('rejeu: un refus du contrôle des faits arrête tout (ni PDF, ni tracker)', async () => {
   const root = await tempProject();
   const res = await run(root, replay([
+    reportStep(),
     { tool: 'mcp__jfa__generate_pdf', input: { type: 'cv', filename: 'cv-acme', templateData: { BULLET_1: 'Hausse de 75 % du trafic du site' } } },
     appendStep,
   ]));
@@ -89,7 +99,7 @@ test('rejeu: une autre version des outils est refusée', async () => {
   const root = await tempProject();
   const res = await run(root, replay([appendStep], { tools_version: '0.3.0' }));
   assert.equal(res.status, 'error');
-  assert.match(res.message, /version 0\.4\.0, rejeu enregistré en 0\.3\.0/);
+  assert.match(res.message, /version 0\.5\.0, rejeu enregistré en 0\.3\.0/);
   assert.equal(existsSync(join(root, 'profils', 'alice', 'tracker.tsv')), false);
 });
 
@@ -121,6 +131,7 @@ const requireChromium = process.env.JFA_REQUIRE_CHROMIUM === '1';
 test('rejeu: generate_pdf rejoué produit un vrai PDF', { skip: !hasChromium && !requireChromium && 'chromium absent (npx playwright install chromium)' }, async () => {
   const root = await tempProject();
   const res = await run(root, replay([
+    reportStep(),
     { tool: 'mcp__jfa__generate_pdf', input: { type: 'cv', filename: 'cv-acme', templateData: { BULLET_1: 'Hausse de 40 % du trafic du site' } } },
     appendStep,
   ]));

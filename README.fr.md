@@ -56,6 +56,9 @@ Chaque affirmation renvoie au test qui la prouve, et dit de quel genre de preuve
 |---|---|---|
 | L'agent ne peut ni lancer de commande, ni lire le web, ni écrire un fichier directement | `test/permissions.test.mjs` | Test unitaire des règles de permission |
 | Un chiffre absent du CV source bloque le PDF, et rien n'est écrit | `test/faits.test.mjs`, `test/replay.test.mjs` | Test unitaire, puis le même outil appelé par MCP |
+| Pas de PDF sans rapport d'évaluation enregistré, et le seuil de score (CV 3,0, lettre 3,5) est appliqué par le code ; seule la personne peut forcer | `test/durcissements.test.mjs` | Test unitaire des outils, puis rejeu par MCP sur deux tours |
+| Hors onboarding, l'agent ne peut pas ajouter au profil un chiffre que la personne n'a pas écrit | `test/durcissements.test.mjs` | Test unitaire de l'outil |
+| Après un délai dépassé, plus aucun outil n'écrit | `test/durcissements.test.mjs` | Test unitaire des outils et de la boucle du worker |
 | L'agent n'écrit que dans les dossiers du profil actif | `test/onboarding.test.mjs`, `test/replay.test.mjs` | Intégration, par les vrais outils |
 | Aucune clé API n'atteint le process worker | `test/env-guard.test.mjs` | Intégration : un vrai process enfant est lancé |
 | Le serveur refuse d'écouter sur le réseau sans jeton d'accès | `test/access.test.mjs` | Test unitaire |
@@ -121,12 +124,8 @@ officielle de France Travail demande vos propres identifiants d'application dans
 - **Peu de sources.** L'intégration France Travail est écrite et testée hors ligne, mais
   l'accès à l'API n'a jamais été confirmé sur cette installation : elle est livrée
   désactivée. Welcome to the Jungle aussi.
-- **Le contrôle des faits n'est pas un seuil de score.** `generate_pdf` refuse les chiffres
-  inventés, mais la règle « pas de documents sous le seuil » vit dans les consignes de
-  l'agent, pas dans le code.
-- **`save_profile` reste disponible pendant une candidature** : l'agent pourrait, en
-  théorie, réécrire la source que relit le contrôle des faits. L'outil est prévu pour
-  l'onboarding seulement.
+- **Le score lui-même vient du modèle.** Le code impose le seuil, mais il lit le score
+  dans le rapport que l'agent rédige ; il ne recalcule pas l'évaluation.
 - **Le SDK ne consulte pas le contrôle de permission pour les six outils maison** : leur
   sûreté vient des vérifications faites dans chaque outil.
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "offre_sha256": "1aee97465cd6e7a379a9abc45387d6ef35a108ac2fcb86d3ebd52f8c76d6662d",
-  "tools_version": "0.4.0",
+  "tools_version": "0.5.0",
   "model": "claude-opus-4-8[1m]",
   "date": "2026-11-20",
   "steps": [

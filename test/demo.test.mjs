@@ -61,7 +61,7 @@ test('garde réseau : chaque process de la démo refuse tout fetch', async () =>
 
 test('rejeu en démo : vrai runJob avec le rejeu de l\'offre, bandeau affiché ; sinon refus clair', async () => {
   const offre = 'Chargée de contenus · Acme (Lyon)\n\nTexte';
-  const rejeu = { schema: 1, offre_sha256: offerFingerprint(offre), tools_version: '0.4.0', model: 'm', date: '2026-11-20', steps: [], texte_assistant: '' };
+  const rejeu = { schema: 1, offre_sha256: offerFingerprint(offre), tools_version: '0.5.0', model: 'm', date: '2026-11-20', steps: [], texte_assistant: '' };
   const appels = [];
   const runJob = async (args) => { appels.push(args); return { status: 'done' }; };
   const impl = createReplayRunJob({ rejeux: [rejeu], runJob });

@@ -27,6 +27,8 @@ export async function runServe({
 } = {}) {
   /** @type {Map<string, string>} slug de profil -> sessionId en cours */
   const sessions = new Map();
+  /** @type {Map<string, {score:number, report?:string}>} slug -> évaluation validée de la candidature en cours (Codex 22) */
+  const evaluations = new Map();
   const send = (obj) => output.write(`${JSON.stringify(obj)}\n`);
   const rl = readline.createInterface({ input, crlfDelay: Infinity });
 
@@ -56,6 +58,9 @@ export async function runServe({
     // pas une nouvelle candidature.
     const resume = (!msg.newJob && sessions.get(key)) || null;
     if (msg.newJob) sessions.delete(key);
+    // Nouvelle candidature (explicite ou première) : l'évaluation précédente ne
+    // doit pas débloquer les PDF d'une autre offre.
+    if (!resume) evaluations.delete(key);
     send({ type: 'turn-start', profile: msg.profile ?? null, resume: Boolean(resume) });
 
     try {
@@ -67,10 +72,12 @@ export async function runServe({
         profile: msg.profile ?? null,
         force: Boolean(msg.force),
         resume,
+        evaluation: resume ? (evaluations.get(key) ?? null) : null,
         projectRoot,
         onEvent: (e) => send({ ...e, profile: msg.profile ?? null }),
       });
       if (res?.sessionId) sessions.set(key, res.sessionId);
+      if (res?.artifacts?.evaluation) evaluations.set(key, res.artifacts.evaluation);
       send({
         type: 'turn-done',
         profile: res?.profile ?? msg.profile ?? null,

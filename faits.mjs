@@ -106,8 +106,30 @@ export function messageFaits(res, { sourcesRel = 'cv.md / _profil.md' } = {}) {
   return [
     `Chiffres absents de ${sourcesRel} — PDF NON généré :`,
     ...res.nonSources.map(f => `- [${f.champ}] « ${f.chiffre} » dans « …${f.contexte}… »`),
-    'Pour chacun : retire-le ou reformule sans chiffre, OU demande à la personne de le confirmer puis ajoute-le à cv.md (save_profile) avec la date et « déclaré par… ». Puis relance la génération.',
+    "Pour chacun : retire-le ou reformule sans chiffre, OU demande à la personne de l'écrire elle-même dans sa réponse, puis ajoute-le à cv.md (save_profile) avec la date et « déclaré par… ». Puis relance la génération.",
   ].join('\n');
+}
+
+/**
+ * Chiffres d'un texte qu'aucune source ne contient (Codex 24). PURE.
+ * Sert à `save_profile` hors onboarding : un chiffre ne peut entrer dans
+ * cv.md / _profil.md que s'il y était déjà ou si la personne l'a écrit elle-même
+ * dans son message du tour. Sinon l'agent pourrait inscrire un chiffre inventé
+ * au profil, puis le faire passer le contrôle de `generate_pdf`.
+ * @param {string} texte    contenu à écrire
+ * @param {string[]} sources textes de confiance (profil actuel, message de la personne)
+ * @returns {string[]} chiffres non sourcés, écriture d'origine, sans doublon
+ */
+export function chiffresNonSources(texte, sources) {
+  const connus = new Set((sources || []).flatMap(s => extraireNombres(s).map(n => n.valeur)));
+  const vus = new Set();
+  const out = [];
+  for (const n of extraireNombres(texte)) {
+    if (!aControler(n) || connus.has(n.valeur) || vus.has(n.valeur)) continue;
+    vus.add(n.valeur);
+    out.push(n.brut);
+  }
+  return out;
 }
 
 /** Lit les sources de faits d'un profil (celles qui existent). */

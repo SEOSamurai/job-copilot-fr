@@ -53,6 +53,9 @@ Each claim points to the test that backs it, and says what kind of proof it is.
 |---|---|---|
 | The agent cannot run a shell, fetch the web, or write a file directly | `test/permissions.test.mjs` | Unit test of the permission rules |
 | A figure absent from the source CV blocks the PDF, and nothing is written | `test/faits.test.mjs`, `test/replay.test.mjs` | Unit test, then the same tool called through MCP |
+| No PDF without a saved evaluation report, and the score threshold (CV 3.0, letter 3.5) is enforced in code; only the person can force it | `test/durcissements.test.mjs` | Unit test of the tools, then a two-turn replay through MCP |
+| Outside onboarding, the agent cannot add a figure to the profile that the person did not write | `test/durcissements.test.mjs` | Unit test of the tool |
+| Once a turn times out, no tool writes anything | `test/durcissements.test.mjs` | Unit test of the tools and the worker loop |
 | The agent writes only inside the active profile's folders | `test/onboarding.test.mjs`, `test/replay.test.mjs` | Integration, through the real tools |
 | No API key reaches the worker process | `test/env-guard.test.mjs` | Integration: a real child process is spawned |
 | The server will not listen on the network without an access token | `test/access.test.mjs` | Unit test |
@@ -115,10 +118,8 @@ official API needs your own application keys in `.env` (see `.env.example`).
 - **Few sources.** France Travail's integration is written and tested offline, but this
   install never got API access confirmed, so it ships disabled. Welcome to the Jungle
   ships disabled too.
-- **The fact check is not a score gate.** `generate_pdf` refuses invented figures, but the
-  rule "no documents below the threshold" lives in the agent's instructions, not in code.
-- **`save_profile` stays available during an application**, so the agent could in theory
-  rewrite the source the fact check reads. It is meant for onboarding only.
+- **The score itself comes from the model.** Code enforces the threshold, but it reads the
+  score from the report the agent writes; it does not recompute the evaluation.
 - **The SDK does not consult the permission callback for the six custom tools**: their
   safety comes from the checks inside each tool.
 

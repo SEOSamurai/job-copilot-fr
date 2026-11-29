@@ -84,7 +84,7 @@ test('generate_pdf (worker) refuse un CV au chiffre inventé, sans écrire de PD
     await mkdir(p.dir, { recursive: true });
     await writeFile(p.cvMd, CV, 'utf-8');
     const collector = { pdfs: [], reports: [], tracker: [], profileFiles: [] };
-    const { server } = createJfaToolServer(p, collector);
+    const { server } = createJfaToolServer(p, collector, { evaluation: { score: 4.2 } });
     const handler = server.instance._registeredTools.generate_pdf.callback
       ?? server.instance._registeredTools.generate_pdf.handler;
     const res = await handler({ type: 'cv', templateData: { PROFIL: '+37 % de trafic' }, filename: 'cv-test' }, {});
