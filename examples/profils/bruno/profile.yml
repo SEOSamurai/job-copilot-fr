@@ -1,0 +1,69 @@
+# Profil d'exemple (fictif) — domaine ia.
+# Personne et entreprises inventées ; URL en example.com (RFC 2606).
+# Sert à la démo et aux tests : ne pas y mettre de vraies données.
+
+domaine: ia
+
+identite:
+  prenom: "Bruno"
+  formation:
+    ecole: "École d'ingénieurs d'exemple"
+    specialisation: "Informatique et science des données"
+    niveau: "Bac+5"
+    annee_diplome: 2019
+
+cibles:
+  archetypes:
+    - "Forward-Deployed / Solutions Engineer (AI)"
+    - "AI Automation / Integration Engineer"
+    - "Growth / MarTech AI Engineer"
+  contrats:
+    - "CDI"
+  taille_entreprise: "startup, PME"
+
+localisation:
+  villes:
+    - "Paris"
+  mobilite: false
+  perimetre: "Paris ou télétravail complet"
+  teletravail: "indispensable"
+
+competences:
+  outils:
+    - "Python"
+    - "TypeScript"
+    - "Claude Agent SDK"
+    - "PostgreSQL"
+    - "dbt"
+  langues:
+    - langue: "Français"
+      niveau: "Natif"
+    - langue: "Anglais"
+      niveau: "Professionnel (C1)"
+  soft_skills:
+    - "Pédagogie client"
+    - "Autonomie"
+
+experiences:
+  - entreprise: "Datalis"
+    poste: "Ingénieur data"
+    duree: "4 ans"
+    type: "CDI"
+    realisations:
+      - "Pipeline de facturation ramené de 6 heures à 40 minutes"
+      - "Agent interne de support qui traite 300 demandes par mois"
+  - entreprise: "Nexo Conseil"
+    poste: "Consultant intégration"
+    duree: "2 ans"
+    type: "CDI"
+    realisations:
+      - "12 intégrations d'API livrées chez 9 clients"
+
+remuneration:
+  fourchette_basse: 70000
+  fourchette_haute: 85000
+
+preferences:
+  secteurs_preferes: ["logiciel B2B", "santé"]
+  secteurs_exclus: ["paris sportifs"]
+  notes: "Profil fictif de démonstration."

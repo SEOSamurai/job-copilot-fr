@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV · {{PRENOM}} {{NOM}}</title>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'Lora';
+    src: url('../fonts/Lora-Variable.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal italic;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Marges verticales portées par @page (et non par le padding du body) :
+     sinon seule la 1re page en a, et la page 2 d'un CV senior démarre au ras
+     du bord. */
+  @page {
+    size: A4;
+    margin: 16mm 0 16mm 0;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    color: #1a1a1a;
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm 22mm 18mm 22mm;
+  }
+
+  /* En-tête */
+  .header {
+    text-align: center;
+    margin-bottom: 14pt;
+    padding-bottom: 10pt;
+    border-bottom: 1.5pt solid #2563eb;
+  }
+
+  .header h1 {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 22pt;
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: 0.5pt;
+    margin-bottom: 4pt;
+  }
+
+  .header .titre-poste {
+    font-size: 11pt;
+    color: #2563eb;
+    font-weight: 500;
+    margin-bottom: 6pt;
+  }
+
+  .header .contact {
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  .header .contact span + span::before {
+    content: " · ";
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 12pt;
+  }
+
+  .section h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    border-bottom: 0.75pt solid #e2e8f0;
+    padding-bottom: 3pt;
+    margin-bottom: 7pt;
+  }
+
+  /* Profil */
+  .profil p {
+    color: #334155;
+    font-size: 9.5pt;
+    text-align: justify;
+  }
+
+  /* Expériences et Formation */
+  .entry {
+    margin-bottom: 8pt;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2pt;
+  }
+
+  .entry-header .role {
+    font-weight: 600;
+    font-size: 9.5pt;
+    color: #1e293b;
+  }
+
+  .entry-header .dates {
+    font-size: 8.5pt;
+    color: #64748b;
+    white-space: nowrap;
+  }
+
+  .entry .company {
+    font-size: 9pt;
+    color: #475569;
+    font-style: italic;
+    margin-bottom: 3pt;
+  }
+
+  .entry ul {
+    padding-left: 14pt;
+    list-style: none;
+  }
+
+  .entry ul li {
+    font-size: 9pt;
+    color: #334155;
+    margin-bottom: 1.5pt;
+    position: relative;
+    padding-left: 2pt;
+  }
+
+  .entry ul li::before {
+    content: "▸";
+    color: #2563eb;
+    position: absolute;
+    left: -12pt;
+    font-size: 8pt;
+  }
+
+  /* Compétences */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4pt 20pt;
+  }
+
+  .skill-category {
+    margin-bottom: 4pt;
+  }
+
+  .skill-category .label {
+    font-weight: 600;
+    font-size: 9pt;
+    color: #1e293b;
+  }
+
+  .skill-category .items {
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  /* Langues */
+  .langues-list {
+    display: flex;
+    gap: 16pt;
+  }
+
+  .langue-item .label {
+    font-weight: 600;
+    font-size: 9pt;
+  }
+
+  .langue-item .niveau {
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  /* Centres d'intérêt */
+  .interets p {
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  /* Print */
+  @media print {
+    body { padding: 2mm 20mm 0 20mm; min-height: 0; }
+    /* Une section longue (Expériences) se coupe entre deux entrées, jamais au
+       milieu d'une ; un titre de section ne reste pas seul en bas de page.
+       Interdire la coupure de toute la section la renvoyait entière à la page
+       suivante, laissant une demi-page blanche (CV de 3 pages). */
+    .entry, .skill-category { break-inside: avoid; }
+    .section h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>{{PRENOM}} {{NOM}}</h1>
+  <div class="titre-poste">{{TITRE_POSTE}}</div>
+  <div class="contact">
+    <span>{{EMAIL}}</span>
+    <span>{{TELEPHONE}}</span>
+    <span>{{VILLE}}</span>
+    <span>{{LINKEDIN}}</span>
+  </div>
+</div>
+
+<div class="section profil">
+  <h2>{{LABEL_PROFIL}}</h2>
+  <p>{{PROFIL}}</p>
+</div>
+
+<div class="section">
+  <h2>{{LABEL_EXPERIENCES}}</h2>
+  {{EXPERIENCES}}
+  <!--
+  Chaque expérience suit ce format :
+  <div class="entry">
+    <div class="entry-header">
+      <span class="role">Intitulé du poste</span>
+      <span class="dates">Mois AAAA – Mois AAAA</span>
+    </div>
+    <div class="company">Entreprise — Ville</div>
+    <ul>
+      <li>Réalisation quantifiée</li>
+    </ul>
+  </div>
+  -->
+</div>
+
+<div class="section">
+  <h2>{{LABEL_FORMATION}}</h2>
+  {{FORMATION}}
+  <!--
+  <div class="entry">
+    <div class="entry-header">
+      <span class="role">Diplôme / Programme</span>
+      <span class="dates">AAAA – AAAA</span>
+    </div>
+    <div class="company">Établissement — Ville</div>
+    <ul>
+      <li>Spécialisation, mentions, projets notables</li>
+    </ul>
+  </div>
+  -->
+</div>
+
+<div class="section">
+  <h2>{{LABEL_COMPETENCES}}</h2>
+  <div class="skills-grid">
+    {{COMPETENCES}}
+    <!--
+    <div class="skill-category">
+      <span class="label">Catégorie :</span>
+      <span class="items">Outil 1, Outil 2, Outil 3</span>
+    </div>
+    -->
+  </div>
+</div>
+
+<div class="section">
+  <h2>{{LABEL_LANGUES}}</h2>
+  <div class="langues-list">
+    {{LANGUES}}
+    <!--
+    <div class="langue-item">
+      <span class="label">Français</span>
+      <span class="niveau">— Natif</span>
+    </div>
+    -->
+  </div>
+</div>
+
+<div class="section interets">
+  <h2>{{LABEL_INTERETS}}</h2>
+  <p>{{INTERETS}}</p>
+</div>
+
+</body>
+</html>

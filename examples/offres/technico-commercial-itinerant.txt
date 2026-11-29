@@ -1,0 +1,9 @@
+entreprise: Groupe Ardel
+poste: Technico-commercial itinérant H/F
+lieu: Grand Ouest
+domaine: marketing
+---
+Vous développez un portefeuille de clients professionnels sur 5 départements du Grand Ouest.
+Véhicule de fonction, 4 jours de terrain par semaine.
+
+Profil : formation commerciale, permis B obligatoire.

@@ -1,0 +1,18 @@
+entreprise: Fromagerie Belcourt
+poste: Chargée de marque
+lieu: Paris
+domaine: marketing
+---
+Fromagerie Belcourt affine et vend des fromages fermiers dans 3 boutiques parisiennes et sur
+son site.
+
+Missions
+- Faire vivre la marque : site, réseaux sociaux, vitrines, événements en boutique.
+- Rédiger les fiches des producteurs et la lettre mensuelle aux clients.
+- Gérer un budget annuel de 40 000 euros avec la direction.
+
+Profil
+- 3 ans d'expérience en marque ou en communication.
+- Un intérêt réel pour l'alimentation et les produits de terroir.
+
+CDI, Paris 15e.

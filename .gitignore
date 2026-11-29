@@ -1,0 +1,19 @@
+node_modules/
+# Données personnelles : ANCRÉES à la racine (/…). Non ancré, `profils/` masquait
+# aussi `examples/profils/`, les profils fictifs de la démo (plan open source, T3).
+/data/
+/reports/
+/output/
+/profils/
+/config/profile.yml
+/modes/_profil.md
+/cv.md
+/cv_*/
+/linkedin-refonte.md
+.env
+.gstack/
+/uploads/
+/malt-refonte.md
+/linkedin-copy-humanise.md
+/cdlc-refonte.md
+/config/*.local.*

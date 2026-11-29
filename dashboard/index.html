@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Finder — Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f1115; --card: #1a1d24; --line: #2a2e38;
+      --txt: #e6e8ec; --muted: #9aa0ac; --accent: #6ea8fe; --good: #4ade80; --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--txt);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    header { padding: 24px 28px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    main { padding: 24px 28px; max-width: 1100px; margin: 0 auto; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .big { font-size: 32px; font-weight: 700; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .muted { color: var(--muted); }
+    .empty, .loading { color: var(--muted); padding: 40px; text-align: center; }
+    section { margin-top: 24px; }
+    section > h2 { font-size: 15px; margin: 0 0 12px; }
+    .bar-wrap { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+    .bar-label { width: 130px; font-size: 13px; color: var(--muted); flex-shrink: 0; }
+    .bar-track { flex: 1; background: #11141a; border-radius: 6px; height: 22px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 6px; min-width: 2px; transition: width .3s; }
+    .bar-fill.good { background: var(--good); }
+    .bar-val { width: 92px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .board { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 210px; flex: 0 0 210px; }
+    .col h3 { font-size: 12px; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+    .jcard { background: #11141a; border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+    .jcard .t { font-weight: 600; font-size: 13px; }
+    .jcard .s { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+    .jcard select, .jcard input { width: 100%; background: var(--bg); color: var(--txt); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 12px; margin-top: 4px; }
+    .jactions { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .jactions a { color: var(--accent); font-size: 12px; text-decoration: none; }
+    .jactions button { background: var(--line); color: var(--txt); border: 0; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+    .jactions button:hover { background: #39404e; }
+    .row button { background: var(--line); color: var(--txt); border: 0; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+    .row button:hover { background: #39404e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📊 Job Finder — Dashboard</h1>
+    <div class="sub">Lecture seule sur <code>data/tracker.tsv</code> · zéro API, zéro LLM · toute l'IA reste dans Claude Code</div>
+  </header>
+  <main id="app">
+    <div class="loading">Chargement…</div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

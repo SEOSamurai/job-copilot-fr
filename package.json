@@ -1,0 +1,32 @@
+{
+  "name": "job-finder-assistant",
+  "version": "0.1.0",
+  "description": "Assistant IA de recherche d'emploi marketing en France",
+  "type": "module",
+  "scripts": {
+    "scan": "node scan.mjs",
+    "scan:verify": "node scan.mjs --verify",
+    "pdf": "node generate-pdf.mjs",
+    "metrics": "node metrics.mjs --pretty",
+    "relances": "node relances.mjs",
+    "liveness": "node liveness.mjs",
+    "calibration": "node calibration.mjs",
+    "dashboard": "node server.mjs",
+    "worker": "node worker.mjs",
+    "test": "node --test",
+    "setup": "powershell -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "schedule-scan": "powershell -ExecutionPolicy Bypass -File scripts/schedule-scan.ps1",
+    "schedule-server": "powershell -ExecutionPolicy Bypass -File scripts/schedule-server.ps1",
+    "doctor": "node -e \"import('playwright').then(() => console.log('✓ playwright')).catch(() => console.error('✗ playwright'))\" && node -e \"import('js-yaml').then(() => console.log('✓ js-yaml')).catch(() => console.error('✗ js-yaml'))\"",
+    "demo": "node scripts/demo.mjs",
+    "demo:check": "node scripts/demo.mjs --reset --check"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.206",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^16.4.7",
+    "js-yaml": "^4.1.0",
+    "playwright": "^1.49.0",
+    "zod": "^4.6.7"
+  }
+}

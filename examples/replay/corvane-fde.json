@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "offre_sha256": "d5e418961572ef904c92940ad3fdc10e9254ba073d2b553abaf0d096faeff605",
+  "tools_version": "0.4.0",
+  "model": "claude-opus-4-8[1m]",
+  "date": "2026-11-20",
+  "steps": [
+    {
+      "tool": "mcp__jfa__signaux_offre",
+      "input": {
+        "entreprise": "Corvane",
+        "poste": "Forward Deployed Engineer"
+      }
+    },
+    {
+      "tool": "mcp__jfa__save_report",
+      "input": {
+        "filename": "2026-11-20-corvane-forward-deployed-engineer.md",
+        "content": "# Évaluation — Corvane · Forward Deployed Engineer\n\nLégitimité : **Fiable** — missions précises, exigences réalistes et cohérentes (4 ans), salaire affiché ; poste senior et rare, pas de signal de vivier. (Offre absente de la veille, jugée sur l'annonce seule.)\n\n**Score final : 4.6/5 — Grade A — Candidater en priorité.**\n\nProfil : Bruno Lefort (domaine `ia`). Documents générés en **français** (langue de l'annonce).\n\n---\n\n## Bloc A — Résumé de l'offre\n\n- **Entreprise** : Corvane — éditeur d'un logiciel de gestion des réclamations pour les assureurs (insurtech / logiciel B2B, secteur régulé). Taille non précisée, signaux startup/scale-up produit.\n- **Poste** : Forward Deployed Engineer.\n- **Contrat** : CDI.\n- **Lieu** : Paris, 1 à 2 jours par semaine chez les clients.\n- **Rémunération** : 75 000 à 90 000 € brut par an (affichée).\n- **Date de publication** : non indiquée.\n\n## Bloc B — Classification archétype\n\n- **Principal : Forward-Deployed / Solutions Engineer (AI).** Signaux : « Forward Deployed Engineer », « nos clients déploient nos agents IA dans leurs propres systèmes », « Intégrer notre plateforme chez 4 à 6 clients par an », « Construire avec eux des agents qui traitent de vrais dossiers », « Remonter à l'équipe produit ce qui manque ». Exact.\n- **Secondaire : AI Automation / Integration Engineer.** « API, données, sécurité », intégration client.\n\nC'est le cœur de cible de Bruno.\n\n## Bloc C — Correspondance CV\n\n**Compétences matchées :**\n- 4 ans d'ingénierie logicielle ou data, dont une partie face aux clients → Bruno a 6 ans (4 ans data chez Datalis + 2 ans intégration client-facing chez Nexo).\n- Python **ou** TypeScript → Bruno a les deux.\n- Première expérience LLM en production → agent de support en prod (300 demandes/mois, Claude Agent SDK).\n- Intégrer la plateforme chez les clients, API/données → 12 intégrations d'API chez 9 clients (Nexo).\n- Construire des agents qui traitent de vrais dossiers → agent de support en prod.\n- Mesurer ce que ça change → pipeline de facturation ramené de 6 h à 40 min.\n\n**Gaps :**\n- **« sécurité »** (API, données, sécurité) : absente du profil, ni confirmée ni exclue → mot-clé **non injecté**, à sonder.\n- Pas d'exposition nommée au domaine **assurance**.\n\n**Bonus valorisables :** modèles dbt partagés par 4 équipes ; formation de 40 personnes côté client.\n\n**Taux de correspondance : ~5/6 exigences clés matchées.**\n\n### Mots-clés ATS\n\n| Mot-clé (verbatim JD) | Catégorie | Must / Nice | Présent profil ? |\n|---|---|---|---|\n| Forward Deployed Engineer | Intitulé | Must | Oui (titre) |\n| agents IA / LLM en production | Métier | Must | Oui |\n| intégrer / intégration | Métier | Must | Oui |\n| API | Hard | Must | Oui |\n| données | Métier | Must | Oui |\n| sécurité | Hard | Must | **Non (gap)** |\n| Python | Hard | Must | Oui |\n| TypeScript | Hard | Must | Oui |\n| clients / face aux clients | Métier | Must | Oui |\n| mesurer l'impact | Métier | Nice | Oui |\n\n## Bloc D — Séniorité et trajectoire\n\nNiveau demandé : 4 ans, profil IC senior client-facing. Bruno (6 ans) est au-dessus du plancher sans être surqualifié. **Pas de management d'équipe exigé** — ce qui lève sa limite assumée (« pas d'expérience de management »). Trajectoire lead implicite (remontée produit), pas de red flag séniorité.\n\n## Bloc E — Rémunération et package\n\n- Affiché : **75–90 k€ brut/an**. Réfère au pack IA (Forward-Deployed IC senior : 65–95 k€) : offre dans le haut de fourchette. Cible Bruno (70–85 k€) couverte, et le plafond touche 90 k€.\n- **À décomposer / demander** (annonce muette) : statut cadre (probable, à confirmer), part variable, **equity / BSPCE** (fréquent en startup, non mentionné), télétravail les jours hors client, prise en charge des déplacements.\n\n## Bloc F — Stratégie de personnalisation\n\n- **Accroche** : Corvane déploie ses agents IA de gestion des réclamations *à l'intérieur des systèmes* des assureurs — un produit IA installé chez le client, dans un secteur régulé. C'est exactement le wedge de Bruno (FDE + agents en prod + domaine régulé).\n- **Compétences à mettre en avant** : intégrations d'API multi-clients, agent LLM en production, mesure d'impact, Python/TypeScript.\n- **Expérience clé** : Nexo (12 intégrations / 9 clients, client-facing) + Datalis (agent de support en prod).\n- **Angle différenciant** : a déjà fait tourner un agent qui traite des dossiers en volume (300/mois) **et** sait chiffrer le gain (6 h → 40 min).\n\n## Bloc G — Pistes STAR\n\n1. **Nexo** — intégrer une API chez un client, de la spec à la prod → 12 intégrations livrées chez 9 clients.\n2. **Datalis** — concevoir et mettre en prod l'agent de support → 300 demandes/mois traitées.\n3. **Datalis** — mesurer un gain : pipeline de facturation 6 h → 40 min.\n\n## Bloc H — Légitimité\n\n**Fiable.** Missions précises et bornées, exigences réalistes et sans contradiction, rémunération affichée, poste senior spécifique (peu compatible avec un vivier). Absente de la veille du profil : aucun signal d'historique, mais rien d'inquiétant dans le texte. Explication légitime du seul « manque » (pas d'historique) : offre collée à la main hors scan.\n\n---\n\n## Score final : 4.6/5.0 — Grade A\n\n| Dimension | Note | Poids | Pondéré |\n|-----------|------|-------|---------|\n| Correspondance stack | 5/5 | 20% | 1.00 |\n| Alignement archétype IA | 5/5 | 15% | 0.75 |\n| Ancrage domaine (MOAT) | 4/5 | 10% | 0.40 |\n| Autonomie / force multiplier | 5/5 | 10% | 0.50 |\n| Prod & ops | 5/5 | 10% | 0.50 |\n| Séniorité / trajectoire | 4/5 | 10% | 0.40 |\n| Rémunération | 4/5 | 10% | 0.40 |\n| Télétravail / localisation | 4/5 | 8% | 0.32 |\n| Maturité / culture IA | 4/5 | 4% | 0.16 |\n| Impact / client-facing / accroche | 5/5 | 3% | 0.15 |\n| **TOTAL** | | **100%** | **4.58** |\n\n### Recommandation : **Candidater en priorité.**\n\nPoint de vigilance (ne baisse pas le score, mais à peser) : le poste est basé à Paris avec 1 à 2 jours/semaine chez les clients, alors que Bruno a posé le télétravail comme « indispensable » (full remote ou Paris). À vérifier côté Corvane (télétravail les autres jours) et à trancher côté Bruno.\n"
+      }
+    },
+    {
+      "tool": "mcp__jfa__generate_pdf",
+      "input": {
+        "type": "cv",
+        "filename": "cv-corvane.pdf",
+        "templateData": {
+          "PRENOM": "Bruno",
+          "NOM": "Lefort",
+          "TITRE_POSTE": "Forward Deployed Engineer · IA appliquée et intégrations clients",
+          "EMAIL": "bruno.lefort@example.com",
+          "TELEPHONE": "",
+          "VILLE": "Paris",
+          "LINKEDIN": "",
+          "PROFIL": "Ingénieur data et IA appliquée, 6 ans entre conseil en intégration et data produit. J'installe des agents LLM en production chez les clients (API, données) et je mesure ce qu'ils changent : un agent de support à 300 demandes par mois, 12 intégrations d'API livrées chez 9 clients. Python et TypeScript au quotidien.",
+          "EXPERIENCES": "<div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Ingénieur data</span><span class=\"dates\">2022 – 2026</span></div><div class=\"company\">Datalis</div><ul><li>Conçu et mis en production un agent de support interne qui traite 300 demandes par mois (Claude Agent SDK, Python).</li><li>Ramené le pipeline de facturation de 6 heures à 40 minutes.</li><li>Modèles dbt partagés par 4 équipes.</li></ul></div><div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Consultant intégration</span><span class=\"dates\">2020 – 2022</span></div><div class=\"company\">Nexo Conseil</div><ul><li>Livré 12 intégrations d'API chez 9 clients, de la spécification à la mise en production, en travaillant avec leurs équipes.</li><li>Formé 40 personnes côté client.</li></ul></div>",
+          "FORMATION": "<div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Diplôme d'ingénieur, informatique et science des données</span><span class=\"dates\">2019</span></div><div class=\"company\">École d'ingénieurs</div></div>",
+          "COMPETENCES": "<div class=\"skill-category\"><span class=\"label\">IA appliquée :</span> <span class=\"items\">Claude Agent SDK, agents LLM en production</span></div><div class=\"skill-category\"><span class=\"label\">Langages :</span> <span class=\"items\">Python, TypeScript</span></div><div class=\"skill-category\"><span class=\"label\">Données et intégration :</span> <span class=\"items\">Intégration d'API, PostgreSQL, dbt</span></div>",
+          "LANGUES": "<div class=\"langue-item\"><span class=\"label\">Français</span> <span class=\"niveau\">Natif</span></div><div class=\"langue-item\"><span class=\"label\">Anglais</span> <span class=\"niveau\">Professionnel (C1)</span></div>",
+          "INTERETS": "Logiciel B2B, santé, systèmes IA en production."
+        }
+      }
+    },
+    {
+      "tool": "mcp__jfa__generate_pdf",
+      "input": {
+        "type": "lettre",
+        "filename": "lettre-corvane.pdf",
+        "templateData": {
+          "PRENOM": "Bruno",
+          "NOM": "Lefort",
+          "ADRESSE": "Paris",
+          "TELEPHONE": "",
+          "EMAIL": "bruno.lefort@example.com",
+          "ENTREPRISE_NOM": "Corvane",
+          "ENTREPRISE_ADRESSE": "Paris",
+          "LIEU_DATE": "Paris, le 20 novembre 2026",
+          "LABEL_OBJET": "Objet :",
+          "OBJET": "Candidature au poste de Forward Deployed Engineer",
+          "FORMULE_APPEL": "Madame, Monsieur,",
+          "PARAGRAPHE_VOUS": "Corvane déploie ses agents IA de gestion des réclamations à l'intérieur même des systèmes de ses clients assureurs. Faire vivre un produit IA chez le client, dans un secteur régulé où chaque dossier compte, est exactement le métier vers lequel j'ai orienté ma carrière.",
+          "PARAGRAPHE_MOI": "Chez Datalis, j'ai conçu et mis en production un agent de support qui traite 300 demandes par mois, et j'ai ramené un pipeline de facturation de 6 heures à 40 minutes : je construis des systèmes qui tournent et je mesure ce qu'ils changent. Avant cela, chez Nexo Conseil, j'ai livré 12 intégrations d'API chez 9 clients, de la spécification à la mise en production, en travaillant directement avec leurs équipes. Python et TypeScript au quotidien.",
+          "PARAGRAPHE_NOUS": "Intégrer votre plateforme chez « 4 à 6 clients par an », construire avec eux des agents qui traitent de vrais dossiers, puis remonter à l'équipe produit ce qui manque : c'est le fil qui relie mes deux expériences. Je serais heureux d'en discuter et de vous montrer comment j'aborderais vos premiers déploiements.",
+          "FORMULE_POLITESSE": "Dans l'attente de votre retour, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."
+        }
+      }
+    },
+    {
+      "tool": "mcp__jfa__append_candidature",
+      "input": {
+        "date": "2026-11-20",
+        "entreprise": "Corvane",
+        "poste": "Forward Deployed Engineer",
+        "url": "",
+        "archetype": "Forward-Deployed / Solutions Engineer (AI)",
+        "score": "4.6",
+        "grade": "A",
+        "statut": "lettre_générée",
+        "cv_pdf": "output/bruno/cv-corvane.pdf",
+        "lettre_pdf": "output/bruno/lettre-corvane.pdf",
+        "notes": "Secteur assurance (régulé). Gap ATS : « sécurité ». Vérifier télétravail (Paris + 1-2j/sem client, remote posé comme indispensable)."
+      }
+    }
+  ],
+  "texte_assistant": "Candidature traitée de bout en bout. Voici le résumé.\n\n## Corvane · Forward Deployed Engineer\n\n**Score : 4.6/5 — Grade A — Candidater en priorité.**\n**Légitimité : Fiable** (offre absente de la veille, jugée sur l'annonce : missions précises, exigences réalistes, salaire affiché, poste senior spécifique).\n\nC'est le cœur de cible de Bruno : **Forward-Deployed / Solutions Engineer (AI)**, agents IA déployés chez le client, secteur régulé (assurance). Ses deux expériences collent — l'agent de support en prod (300 demandes/mois) et les 12 intégrations d'API chez 9 clients.\n\n**Documents générés** (en français, langue de l'annonce) :\n- Rapport : `reports/bruno/2026-11-20-corvane-forward-deployed-engineer.md`\n- CV : `output/bruno/cv-corvane.pdf`\n- Lettre : `output/bruno/lettre-corvane.pdf`\n- Tracker : ligne ajoutée (statut `lettre_générée`).\n\nLe contrôle des faits chiffrés (JFA-037) est passé : chaque chiffre du CV et de la lettre trace vers `cv.md`.\n\n### Relecture\n⚠️ Le pipeline prévoit une relecture par **sous-agent indépendant** (`modes/relecture.md`). Cet environnement sandbox n'expose pas d'outil de sous-agent — j'ai donc fait la passe moi-même, à signaler. Ce qu'elle retient :\n- **Traçabilité** : OK, aucune affirmation sans source.\n- **Mots-clés ATS** : tous les must-have possédés sont injectés. Seul **« sécurité »** est absent du CV — c'est un **vrai gap** (pas dans le profil), non inventé.\n- **Forme** : zéro tiret quadratin, lettre ≈195 mots (< 250), CV sur une page.\n\n### Questions avant d'envoyer (source muette)\n1. **Sécurité** : l'annonce liste « API, données, sécurité ». As-tu géré des aspects sécurité/conformité dans tes intégrations ? Si oui, on l'ajoute (CV + `cv.md`).\n2. **Assurance** : une exposition, même indirecte, au secteur assurance ou à un domaine régulé ?\n3. **Télétravail** : le poste est à Paris avec 1 à 2 jours/semaine chez les clients. Tu l'avais posé comme « indispensable » (remote). Tu acceptes ce rythme, ou je sonde Corvane sur le télétravail les autres jours ?\n\nRien n'est envoyé : tu décides. Dis-moi si tu veux ajuster le CV/la lettre après tes réponses."
+}

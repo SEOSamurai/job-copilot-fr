@@ -1,0 +1,21 @@
+date	entreprise	poste	url	archetype	score	grade	statut	cv_pdf	lettre_pdf	notes
+2026-09-02	Maison Calvène	Chargée de contenus éditoriaux	https://jobs.example.com/calvene/contenus	Content / Social Media	4.3	B	refus	output/alice/cv-calvene.pdf	output/alice/lettre-calvene.pdf	Refus après entretien RH
+2026-09-04	Naturéa	Community manager	https://jobs.example.com/naturea/cm	Content / Social Media	3.9	B	postulée	output/alice/cv-naturea.pdf		
+2026-09-09	Théâtre du Vallon	Chargée de communication	https://jobs.example.com/vallon/communication	Brand / Communication	4.6	A	entretien	output/alice/cv-vallon.pdf	output/alice/lettre-vallon.pdf	Entretien le 2026-09-30
+2026-09-11	Kalio	Social media manager junior	https://jobs.example.com/kalio/smm	Content / Social Media	3.2	C	évaluée			Sous le seuil : poste très orienté publicité payante
+2026-09-15	Brasserie Ombelle	Chargée de marque	https://jobs.example.com/ombelle/marque	Brand / Communication	4.1	B	postulée	output/alice/cv-ombelle.pdf	output/alice/lettre-ombelle.pdf	
+2026-09-18	Mivéa Santé	Chargée de communication interne	https://jobs.example.com/mivea/interne	Brand / Communication	3.5	C	abandonnée			Trop éloigné du digital
+2026-09-22	Atelier Lumen	Content manager	https://jobs.example.com/lumen/content	Content / Social Media	4.4	B	relance	output/alice/cv-lumen.pdf	output/alice/lettre-lumen.pdf	Relance envoyée le 2026-10-06
+2026-09-25	Coopérative Silvane	Chargée de marketing digital	https://jobs.example.com/silvane/digital	Marketing Digital / Growth	3.8	B	cv_généré	output/alice/cv-silvane.pdf		
+2026-09-29	Éditions Pervenche	Chargée de communication et réseaux sociaux	https://jobs.example.com/pervenche/com	Content / Social Media	4.7	A	entretien	output/alice/cv-pervenche.pdf	output/alice/lettre-pervenche.pdf	Deuxième entretien prévu
+2026-10-01	Orbis Voyages	Chargée de contenus web	https://jobs.example.com/orbis/web	Content / Social Media	3.6	C	refus	output/alice/cv-orbis.pdf		Refus sans entretien
+2026-10-03	Fromagerie Avelane	Chargée de communication	https://jobs.example.com/avelane/communication	Brand / Communication	4.0	B	postulée	output/alice/cv-avelane.pdf	output/alice/lettre-avelane.pdf	
+2026-10-07	Velto	Growth marketer junior	https://jobs.example.com/velto/growth	Marketing Digital / Growth	2.9	D	évaluée			Écartée : SQL et acquisition payante demandés
+2026-10-10	Musée de la Soie	Chargée de médiation numérique	https://jobs.example.com/soie/mediation	Content / Social Media	4.2	B	lettre_générée	output/alice/cv-soie.pdf	output/alice/lettre-soie.pdf	
+2026-10-14	Orvia Mode	Chargée de social media	https://jobs.example.com/orvia/social	Content / Social Media	4.5	A	offre	output/alice/cv-orvia.pdf	output/alice/lettre-orvia.pdf	Offre reçue, réponse attendue avant le 2026-11-02
+2026-10-16	Domaine Castel-Brune	Chargée de communication	https://jobs.example.com/castel-brune/com	Brand / Communication	3.7	C	postulée	output/alice/cv-castel-brune.pdf		
+2026-10-21	Lumière Bio	Chargée de contenus	https://jobs.example.com/lumiere-bio/contenus	Content / Social Media	4.1	B	relance	output/alice/cv-lumiere-bio.pdf	output/alice/lettre-lumiere-bio.pdf	
+2026-10-24	Teldis Group	Chargée de marketing	https://jobs.example.com/teldis/marketing	Marketing Digital / Growth	3.3	C	évaluée			
+2026-10-28	Festival des Brumes	Chargée de communication	https://jobs.example.com/brumes/communication	Brand / Communication	4.4	B	postulée	output/alice/cv-brumes.pdf	output/alice/lettre-brumes.pdf	
+2026-11-03	Papeterie Ondine	Community manager	https://jobs.example.com/ondine/cm	Content / Social Media	3.8	B	cv_généré	output/alice/cv-ondine.pdf		
+2026-11-06	Kerval	Chargée de marque	https://jobs.example.com/kerval/marque	Brand / Communication	4.0	B	évaluée			

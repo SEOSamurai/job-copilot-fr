@@ -1,0 +1,46 @@
+# Archétypes par domaine (JFA-034).
+#
+# POURQUOI CE FICHIER EXISTE : ce mapping vivait EN DUR dans `scan.mjs`, et il ne
+# connaissait que les 6 libellés marketing. Un profil `domaine: ia` n'en matchait
+# aucun → `getActiveArchetypes()` rendait `[]` → le scan ne cherchait rien, sans
+# la moindre erreur. Le scan de fond est resté mort un mois pour cette raison.
+#
+# En le sortant en config, ajouter un domaine (ou renommer un archétype dans un
+# profil) devient une édition de YAML, pas une modification de code.
+#
+# CLÉ DE LECTURE : à gauche le libellé exact tel qu'il est écrit dans
+# `profils/<slug>/profile.yml > cibles.archetypes`. À droite la clé technique,
+# qui doit exister dans `config/portals.yml > portals.<portail>.queries`.
+# Un libellé sans correspondance ici est ignoré, et `scan.mjs` le DIT
+# explicitement (il ne retombe plus silencieusement sur zéro requête).
+
+domaines:
+  marketing:
+    'Marketing Digital / Growth': marketing_digital
+    'Brand / Communication': brand_communication
+    'Content / Social Media': content_social
+    'Trade Marketing': trade_marketing
+    'CRM / Marketing Automation': crm_automation
+    'Études / Data Marketing': etudes_data
+
+  ia:
+    'Forward-Deployed / Solutions Engineer (AI)': ai_solutions_engineer
+    'Growth / MarTech AI Engineer': ai_growth_martech
+    'AI Automation / Integration Engineer': ai_automation
+
+# Repli quand le profil n'a aucun archétype exploitable POUR SON DOMAINE.
+# On reste dans le domaine : un profil `ia` sans archétype reconnu doit chercher
+# de l'IA, pas du marketing (c'était le comportement absurde d'avant, qui faisait
+# scanner des postes marketing pour un profil d'ingénierie IA).
+repli:
+  marketing:
+    - marketing_digital
+    - brand_communication
+    - content_social
+    - trade_marketing
+    - crm_automation
+    - etudes_data
+  ia:
+    - ai_solutions_engineer
+    - ai_growth_martech
+    - ai_automation

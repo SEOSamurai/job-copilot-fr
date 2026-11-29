@@ -1,0 +1,18 @@
+entreprise: Linéa
+poste: Ingénieur intégration IA
+lieu: Télétravail
+domaine: ia
+---
+Linéa automatise la saisie des commandes pour des grossistes. Nous cherchons un ingénieur
+pour brancher nos agents sur les ERP de nos clients.
+
+Missions
+- Écrire et maintenir les connecteurs (API, fichiers, bases de données).
+- Mettre en place les garde-fous : validation des données, reprise sur erreur, journalisation.
+- Documenter chaque intégration.
+
+Profil
+- 3 ans d'expérience en intégration ou en data engineering.
+- Rigueur sur la qualité des données.
+
+CDI, télétravail complet, réunions mensuelles à Paris.

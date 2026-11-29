@@ -1,0 +1,9 @@
+entreprise: Brio
+poste: Stage - Data analyst IA (6 mois)
+lieu: Paris
+domaine: ia
+---
+Stage de fin d'études de 6 mois au sein de l'équipe data. Analyse de l'usage de notre
+assistant IA, tableaux de bord, études ponctuelles.
+
+Profil : école d'ingénieurs ou université, dernière année.

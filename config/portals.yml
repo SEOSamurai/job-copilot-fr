@@ -1,0 +1,207 @@
+# Configuration des portails d'emploi à scanner
+# Chaque portail a des requêtes par archétype marketing
+
+portals:
+
+  # Welcome to the Jungle : livré DÉSACTIVÉ. Le provider lit une clé Algolia
+  # publique mais non documentée (servie par /api/env du site) ; l'activer est
+  # un choix de la personne qui installe l'outil, à ses risques.
+  wttj:
+    enabled: false
+    name: "Welcome to the Jungle"
+    base_url: "https://www.welcometothejungle.com"
+    queries:
+      marketing_digital:
+        - "marketing digital junior"
+        - "chef de projet SEO"
+        - "traffic manager junior"
+        - "growth marketing"
+        - "chargé d'acquisition"
+      brand_communication:
+        - "chargé de communication"
+        - "chef de projet communication"
+        - "brand manager junior"
+        - "chargé de relations presse"
+      content_social:
+        - "community manager"
+        - "content manager junior"
+        - "social media manager"
+        - "chargé de contenu"
+      trade_marketing:
+        - "assistant trade marketing"
+        - "chargé de trade marketing"
+        - "chef de produit junior"
+      crm_automation:
+        - "chargé CRM"
+        - "chef de projet CRM"
+        - "marketing automation"
+        - "chargé emailing"
+      etudes_data:
+        - "chargé d'études marketing"
+        - "data analyst marketing"
+        - "chargé d'études"
+      # --- domaine ia (JFA-034) ---
+      ai_solutions_engineer:
+        - "forward deployed engineer"
+        - "AI solutions engineer"
+        - "ingénieur solutions IA"
+        - "solutions engineer intelligence artificielle"
+        - "AI deployment engineer"
+      ai_growth_martech:
+        - "growth engineer"
+        - "MarTech engineer"
+        - "AI growth engineer"
+        - "ingénieur marketing automation"
+        - "GTM engineer"
+      ai_automation:
+        - "AI automation engineer"
+        - "AI integration engineer"
+        - "LLM engineer"
+        - "ingénieur automatisation IA"
+        - "agents IA production"
+        - "applied AI engineer"
+        - "AI engineer agents"
+        - "context engineer"
+    filters:
+      contract: ["CDI", "CDD"]
+      experience: "0-1"  # 0-1 ans
+
+  # API officielle France Travail (francetravail.io), qui relaie aussi une
+  # partie des offres APEC (source « francetravail/apec »). Identifiants dans
+  # .env : FRANCE_TRAVAIL_CLIENT_ID / FRANCE_TRAVAIL_CLIENT_SECRET.
+  francetravail:
+    # Désactivé le 2026-11-03 : application créée, mais l'API
+    # « Offres d'emploi v2 » n'est pas dans le catalogue ajoutable, et le jeton
+    # est refusé (invalid_client). Réactiver dès que l'accès est confirmé.
+    enabled: false
+    name: "France Travail (API)"
+    base_url: "https://candidat.francetravail.fr"
+    queries:
+      marketing_digital:
+        - "marketing digital"
+        - "acquisition digitale"
+      brand_communication:
+        - "chargé de communication"
+        - "brand manager"
+      content_social:
+        - "content marketing"
+        - "community manager"
+      trade_marketing:
+        - "trade marketing"
+        - "category manager"
+      crm_automation:
+        - "CRM"
+        - "marketing automation"
+      etudes_data:
+        - "chargé d'études marketing"
+        - "data marketing"
+      # --- domaine ia (JFA-034) ---
+      ai_solutions_engineer:
+        - "forward deployed engineer"
+        - "ingénieur solutions IA"
+        - "AI solutions engineer"
+      ai_growth_martech:
+        - "growth engineer"
+        - "MarTech"
+        - "ingénieur marketing automation"
+      ai_automation:
+        - "ingénieur IA"
+        - "LLM"
+        - "ingénieur automatisation IA"
+        - "agents IA"
+    filters:
+      experience: "debutant"
+
+  # Cabinet de recrutement (Aix/Marseille + Paris), job board Nicoka public.
+  # Une seule page liste, sans recherche : le provider filtre les intitulés en
+  # local, sur `mots_cles` du domaine (liste complète, gratuite : un seul fetch)
+  # plus les requêtes du jour. Ajouté le 2026-11-03.
+  teamis:
+    enabled: true
+    name: "Team.is"
+    base_url: "https://teamis.nicoka.com/public/jobs/"
+    queries:
+      marketing_digital: ["marketing digital", "growth", "acquisition", "SEO"]
+      brand_communication: ["communication", "brand", "relations presse"]
+      content_social: ["community manager", "social media", "contenu", "content"]
+      trade_marketing: ["trade marketing", "chef de produit"]
+      crm_automation: ["CRM", "marketing automation", "emailing"]
+      etudes_data: ["chargé d'études", "data analyst"]
+      ai_solutions_engineer: ["forward deployed", "solutions engineer", "IA", "AI"]
+      ai_growth_martech: ["growth", "martech", "GTM"]
+      ai_automation: ["automatisation", "automation", "LLM", "agentique"]
+    filters:
+      # Mot entier, accents et casse ignorés. Pas de « agent » nu : le cabinet
+      # recrute beaucoup d'agents logistiques et de production.
+      mots_cles:
+        ia:
+          - "IA"
+          - "AI"
+          - "intelligence artificielle"
+          - "GenAI"
+          - "IA générative"
+          - "LLM"
+          - "agentique"
+          - "agentic"
+          - "agents IA"
+          - "machine learning"
+          - "forward deployed"
+          - "solutions engineer"
+          - "growth"
+          - "martech"
+          - "GTM"
+          - "automatisation"
+          - "automation"
+          - "data scientist"
+        marketing:
+          - "marketing"
+          - "communication"
+          - "community manager"
+          - "social media"
+          - "contenu"
+          - "content"
+          - "brand"
+          - "CRM"
+          - "SEO"
+          - "SEA"
+          - "acquisition"
+          - "growth"
+          - "chef de produit"
+          - "relations presse"
+          - "chargé d'études"
+          - "digital"
+
+  # Offres d'exemple fictives (examples/offres), lues sans réseau : la démo
+  # tourne hors ligne. Une requête par archétype, sinon le scan n'appelle pas le
+  # provider (constat Codex 28) ; le provider filtre ensuite sur le domaine.
+  # Désactivé dans config/portals.private.yml, pour qu'une vraie veille ne
+  # reçoive jamais d'offres d'exemple.
+  fixtures:
+    enabled: true
+    name: "Offres d'exemple (démo hors ligne)"
+    queries:
+      marketing_digital:
+        - "exemple"
+      brand_communication:
+        - "exemple"
+      content_social:
+        - "exemple"
+      trade_marketing:
+        - "exemple"
+      crm_automation:
+        - "exemple"
+      etudes_data:
+        - "exemple"
+      ai_solutions_engineer:
+        - "exemple"
+      ai_growth_martech:
+        - "exemple"
+      ai_automation:
+        - "exemple"
+
+# Paramètres globaux du scanner
+scan_settings:
+  max_results_per_query: 20
+  delay_between_requests_ms: 2000
+  deduplicate: true
+  verify_stale: false  # true = vérifier que les offres sont encore en ligne

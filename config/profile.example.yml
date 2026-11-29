@@ -1,0 +1,69 @@
+# Profil utilisateur — Job Finder Assistant
+# Copier ce fichier en config/profile.yml et remplir vos informations
+# Ce fichier est créé automatiquement lors de l'onboarding (/job)
+
+identite:
+  prenom: ""
+  formation:
+    ecole: ""
+    specialisation: ""
+    niveau: "Bac+5"        # Bac+3, Bac+4, Bac+5
+    annee_diplome: 2025
+
+cibles:
+  archetypes:              # Choisir 2-3 parmi :
+    - "Marketing Digital / Growth"
+    # - "Brand / Communication"
+    # - "Content / Social Media"
+    # - "Trade Marketing"
+    # - "CRM / Marketing Automation"
+    # - "Études / Data Marketing"
+  contrats:
+    - "CDI"
+    # - "CDD"
+    # - "Stage"
+    # - "Alternance"
+  taille_entreprise: "indifférent"  # startup, PME, ETI, grand groupe, indifférent
+
+localisation:
+  villes:
+    - "Paris"
+  mobilite: true
+  perimetre: "Île-de-France"
+  teletravail: "apprécié"  # indispensable, apprécié, indifférent
+
+competences:
+  outils:
+    - "Google Analytics"
+    - "Canva"
+    - "Excel"
+    - "PowerPoint"
+  langues:
+    - langue: "Français"
+      niveau: "Natif"
+    - langue: "Anglais"
+      niveau: "Courant (B2/C1)"
+  soft_skills:
+    - "Créativité"
+    - "Esprit d'équipe"
+    - "Rigueur"
+
+experiences:
+  - entreprise: ""
+    poste: ""
+    duree: ""
+    type: "Stage"           # Stage, Alternance, CDD, CDI, Projet
+    realisations:
+      - ""
+
+  certifications:
+    - ""
+
+remuneration:
+  fourchette_basse: 28000   # Brut annuel en euros
+  fourchette_haute: 35000
+
+preferences:
+  secteurs_preferes: []      # ex: luxe, tech, FMCG, santé, média
+  secteurs_exclus: []        # ex: tabac, armement
+  notes: ""                  # Toute info complémentaire

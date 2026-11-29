@@ -1,0 +1,7 @@
+date	entreprise	poste	url	archetype	score	grade	statut	cv_pdf	lettre_pdf	notes
+2026-10-05	Quantile Labs	Forward Deployed Engineer	https://jobs.example.com/quantile/fde	Forward-Deployed / Solutions Engineer (AI)	4.6	A	entretien	output/bruno/cv-quantile.pdf	output/bruno/lettre-quantile.pdf	Étude de cas à rendre
+2026-10-09	Hélix Santé	Ingénieur automatisation IA	https://jobs.example.com/helix/automatisation	AI Automation / Integration Engineer	4.2	B	postulée	output/bruno/cv-helix.pdf		
+2026-10-14	Brio	Solutions Engineer	https://jobs.example.com/brio/solutions	Forward-Deployed / Solutions Engineer (AI)	3.4	C	évaluée			Poste surtout avant-vente
+2026-10-20	Ondalys	Growth engineer IA	https://jobs.example.com/ondalys/growth	Growth / MarTech AI Engineer	3.9	B	cv_généré	output/bruno/cv-ondalys.pdf		
+2026-10-27	Stratis	AI integration engineer	https://jobs.example.com/stratis/integration	AI Automation / Integration Engineer	4.4	B	relance	output/bruno/cv-stratis.pdf	output/bruno/lettre-stratis.pdf	
+2026-11-04	Mercator Cloud	Forward Deployed AI Engineer	https://jobs.example.com/mercator/fde	Forward-Deployed / Solutions Engineer (AI)	2.8	D	évaluée			Écartée : déplacements à 80 %

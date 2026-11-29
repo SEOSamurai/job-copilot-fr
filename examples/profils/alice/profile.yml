@@ -1,0 +1,72 @@
+# Profil d'exemple (fictif) — domaine marketing.
+# Personne, entreprises et écoles inventées ; URL en example.com (RFC 2606).
+# Sert à la démo et aux tests : ne pas y mettre de vraies données.
+
+domaine: marketing
+
+identite:
+  prenom: "Alice"
+  formation:
+    ecole: "École de commerce d'exemple"
+    specialisation: "Marketing digital et communication"
+    niveau: "Bac+5"
+    annee_diplome: 2024
+
+cibles:
+  archetypes:
+    - "Content / Social Media"
+    - "Brand / Communication"
+    - "Marketing Digital / Growth"
+  contrats:
+    - "CDI"
+    - "CDD"
+  taille_entreprise: "indifférent"
+
+localisation:
+  villes:
+    - "Lyon"
+    - "Paris"
+  mobilite: true
+  perimetre: "Lyon et Île-de-France"
+  teletravail: "apprécié"
+
+competences:
+  outils:
+    - "Meta Business Suite"
+    - "Canva"
+    - "Google Analytics 4"
+    - "Notion"
+    - "Brevo"
+  langues:
+    - langue: "Français"
+      niveau: "Natif"
+    - langue: "Anglais"
+      niveau: "Courant (C1)"
+  soft_skills:
+    - "Rédaction"
+    - "Curiosité"
+    - "Organisation"
+
+experiences:
+  - entreprise: "Orvane Cosmétiques"
+    poste: "Chargée de communication digitale"
+    duree: "18 mois"
+    type: "CDD"
+    realisations:
+      - "Calendrier éditorial de 3 réseaux sociaux, 12 publications par semaine"
+      - "Audience Instagram passée de 8 000 à 14 000 abonnés"
+  - entreprise: "Studio Teldis"
+    poste: "Assistante marketing"
+    duree: "12 mois"
+    type: "Alternance"
+    realisations:
+      - "Newsletter mensuelle envoyée à 6 000 contacts, taux d'ouverture de 31 %"
+
+remuneration:
+  fourchette_basse: 32000
+  fourchette_haute: 38000
+
+preferences:
+  secteurs_preferes: ["cosmétique", "culture", "alimentation"]
+  secteurs_exclus: ["tabac"]
+  notes: "Profil fictif de démonstration."

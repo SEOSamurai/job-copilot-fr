@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "offre_sha256": "1aee97465cd6e7a379a9abc45387d6ef35a108ac2fcb86d3ebd52f8c76d6662d",
+  "tools_version": "0.4.0",
+  "model": "claude-opus-4-8[1m]",
+  "date": "2026-11-20",
+  "steps": [
+    {
+      "tool": "mcp__jfa__signaux_offre",
+      "input": {
+        "entreprise": "Atelier Sorbe",
+        "poste": "Chargée de contenus éditoriaux"
+      }
+    },
+    {
+      "tool": "mcp__jfa__save_report",
+      "input": {
+        "filename": "2026-11-20-atelier-sorbe-chargee-de-contenus-editoriaux.md",
+        "content": "# Évaluation — Atelier Sorbe · Chargée de contenus éditoriaux (CDI)\n\n**Légitimité : Fiable — annonce précise, missions et rémunération détaillées, entreprise nommée et localisée.** (Offre absente de la veille : jugée sur l'annonce seule, sans historique de republication.)\n\n## Score final : 4.6/5.0 — Grade A\n\n**Recommandation : Candidater en priorité.**\n\n| Dimension | Note | Poids | Pondéré |\n|-----------|------|-------|---------|\n| Correspondance compétences | 5/5 | 20% | 1.00 |\n| Alignement archétype | 5/5 | 15% | 0.75 |\n| Adéquation séniorité | 5/5 | 10% | 0.50 |\n| Potentiel d'apprentissage | 4/5 | 10% | 0.40 |\n| Culture & valeurs | 4/5 | 10% | 0.40 |\n| Localisation & modalités | 5/5 | 10% | 0.50 |\n| Rémunération estimée | 5/5 | 10% | 0.50 |\n| Perspectives d'évolution | 3/5 | 5% | 0.15 |\n| Secteur d'activité | 4/5 | 5% | 0.20 |\n| Personnalisation candidature | 4/5 | 5% | 0.20 |\n| **TOTAL** | | **100%** | **4.60** |\n\n---\n\n## Bloc A — Résumé de l'offre\n\n- **Entreprise** : Atelier Sorbe — fabrication de carnets et objets en papier recyclé, vente en ligne + 40 boutiques partenaires. Petite structure (25 personnes).\n- **Poste** : Chargée de contenus éditoriaux, en lien avec la cheffe de projet.\n- **Contrat** : CDI.\n- **Lieu** : Lyon 7e, 2 jours de télétravail par semaine.\n- **Rémunération** : 33 000 à 37 000 € brut/an.\n- **Date** : non précisée.\n\n## Bloc B — Classification archétype\n\n- **Dominant : Content / Social Media** — signaux : « textes du site, fiches produit et newsletter », « calendrier éditorial d'Instagram et de Pinterest », stratégie éditoriale, plume.\n- **Secondaire : CRM / Marketing Automation** — signaux : newsletter mensuelle, « mesurer ce qui marche (ouvertures, clics, ventes) », outil d'emailing.\n\n## Bloc C — Correspondance CV\n\n- **Compétences matchées** : rédaction web / fiches produit (Studio Teldis), calendrier éditorial multi-réseaux (Orvane, 3 réseaux / 12 pub./sem.), Instagram (8 000 → 14 000 abonnés), newsletter et emailing (6 000 contacts, 31 % d'ouverture, Brevo), mesure des performances (GA4), Canva, anglais lu (C1).\n- **Gaps** : **Pinterest** n'apparaît pas dans le profil (Instagram oui). Gap mineur, non injecté dans le CV — à signaler, pas à inventer.\n- **Compétences bonus** : 2 campagnes de lancement produit menées avec une agence ; anglais C1 là où l'offre ne demande que « lu ».\n- **Taux de correspondance** : 7/8 compétences clés.\n\n### Mots-clés ATS\n\n| Mot-clé (verbatim JD) | Catégorie | Must / Nice | Présent profil ? |\n|---|---|---|---|\n| contenus éditoriaux / calendrier éditorial | Métier | Must | Oui |\n| fiches produit | Métier | Must | Oui |\n| newsletter | Outil/Métier | Must | Oui |\n| Instagram | Plateforme | Must | Oui |\n| Pinterest | Plateforme | Must | **Non (gap)** |\n| Canva | Outil | Must | Oui |\n| outil d'emailing | Outil | Must | Oui (Brevo) |\n| mesurer (ouvertures, clics) | Métier | Must | Oui (GA4, 31 %) |\n| anglais lu | Langue | Nice | Oui (C1) |\n\n## Bloc D — Séniorité et trajectoire\n\n- Niveau demandé : « 2 ans d'expérience en rédaction ou communication digitale ». Alice a 2 ans et demi — pile dans la cible, aucun red flag séniorité.\n- Ouverture junior claire, exigences réalistes.\n- Évolution : non détaillée (petite équipe de 25) ; poste assez autonome avec appui de la cheffe de projet.\n\n## Bloc E — Rémunération et marché\n\n- Offre : **33–37 k€ brut/an**, Lyon.\n- Référence marché Content / Social confirmé (2–5 ans) : 32–40 k€. L'offre est **au-dessus du junior** (26–32 k€) et dans la fourchette confirmé.\n- Package : fixe affiché ; l'annonce ne précise pas statut cadre, variable, tickets-restaurant, mutuelle ni intéressement — **à demander en entretien**. 2 jours de télétravail/semaine = avantage réel. Aucune clause atypique signalée.\n\n## Bloc F — Stratégie de personnalisation\n\n- **Accroche entreprise** : le papier recyclé et le réseau de 40 boutiques partenaires — relier un objet artisanal soigné à sa mise en mots.\n- **Compétences à valoriser** : rédaction web + fiches produit, calendrier éditorial multi-réseaux, newsletter mesurée (31 %).\n- **Expérience clé** : Orvane Cosmétiques (croissance Instagram 8 000 → 14 000) pour le volet social ; Studio Teldis (newsletter + fiches produit) pour le volet rédaction/emailing.\n- **Angle différenciant** : plume rapide + réflexe de mesure (ouvertures/clics) pour ajuster, exactement le trio demandé (écrire / animer / mesurer).\n\n## Bloc G — Préparation entretien (STAR, aperçu)\n\n1. **Croissance Instagram** (Orvane) : S/T calendrier 3 réseaux → A 12 pub./sem. ciblées → R 8 000 à 14 000 abonnés → +R ce que j'ajusterais avec la data.\n2. **Newsletter performante** (Studio Teldis) : 6 000 contacts → segmentation/objets travaillés → 31 % d'ouverture → lecture clics/ventes.\n3. **Fiches produit** : refonte de 15 fiches → transposable aux fiches produit d'Atelier Sorbe.\n\n## Bloc H — Légitimité\n\nAnnonce précise (missions, profil, lieu, fourchette affichée), entreprise nommée et localisée, exigences cohérentes avec le niveau visé. Absente de la veille car collée à la main. **Verdict : Fiable.**\n\n---\n\n## Documents générés\n\n- Score ≥ 3.0 → CV PDF généré.\n- Score ≥ 3.5 → lettre de motivation PDF générée.\n"
+      }
+    },
+    {
+      "tool": "mcp__jfa__generate_pdf",
+      "input": {
+        "type": "cv",
+        "filename": "cv-atelier-sorbe-chargee-de-contenus-editoriaux.pdf",
+        "templateData": {
+          "PRENOM": "Alice",
+          "NOM": "Martin",
+          "TITRE_POSTE": "Chargée de contenus éditoriaux et social media",
+          "EMAIL": "alice.martin@example.com",
+          "TELEPHONE": "",
+          "VILLE": "Lyon",
+          "LINKEDIN": "",
+          "LABEL_PROFIL": "Profil",
+          "LABEL_EXPERIENCES": "Expériences",
+          "LABEL_FORMATION": "Formation",
+          "LABEL_COMPETENCES": "Compétences",
+          "LABEL_LANGUES": "Langues",
+          "LABEL_INTERETS": "Centres d'intérêt",
+          "PROFIL": "Chargée de communication digitale, deux ans et demi d'expérience en rédaction web et social media. Animation de calendriers éditoriaux multi-réseaux, rédaction de newsletters et de fiches produit, mesure des performances (taux d'ouverture, engagement) pour ajuster la ligne éditoriale. Plume claire et rapide, à l'aise avec Canva, Brevo et Google Analytics 4.",
+          "EXPERIENCES": "<div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Chargée de communication digitale</span><span class=\"dates\">2024 – 2026</span></div><div class=\"company\">Orvane Cosmétiques</div><ul><li>Conçu et tenu le calendrier éditorial de 3 réseaux sociaux, soit 12 publications par semaine</li><li>Fait passer l'audience Instagram de 8 000 à 14 000 abonnés en 12 mois</li><li>Piloté 2 campagnes de lancement produit avec une agence</li></ul></div><div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Assistante marketing (alternance)</span><span class=\"dates\">2023 – 2024</span></div><div class=\"company\">Studio Teldis</div><ul><li>Rédigé et envoyé la newsletter mensuelle à 6 000 contacts, taux d'ouverture de 31 %</li><li>Refondu 15 fiches produit du site</li></ul></div>",
+          "FORMATION": "<div class=\"entry\"><div class=\"entry-header\"><span class=\"role\">Bac+5, marketing digital et communication</span><span class=\"dates\">2024</span></div><div class=\"company\">École de commerce</div></div>",
+          "COMPETENCES": "<div class=\"skill-category\"><span class=\"label\">Contenu &amp; édition :</span> <span class=\"items\">Rédaction web, fiches produit, calendrier éditorial, newsletter</span></div><div class=\"skill-category\"><span class=\"label\">Social media :</span> <span class=\"items\">Instagram, Meta Business Suite, animation multi-réseaux</span></div><div class=\"skill-category\"><span class=\"label\">Emailing :</span> <span class=\"items\">Brevo</span></div><div class=\"skill-category\"><span class=\"label\">Analyse &amp; outils :</span> <span class=\"items\">Google Analytics 4, Canva, Notion</span></div>",
+          "LANGUES": "<div class=\"langue-item\"><span class=\"label\">Français</span> <span class=\"niveau\">Natif</span></div><div class=\"langue-item\"><span class=\"label\">Anglais</span> <span class=\"niveau\">Courant (C1)</span></div>",
+          "INTERETS": "Domaines de prédilection : cosmétique, culture, alimentation."
+        }
+      }
+    },
+    {
+      "tool": "mcp__jfa__generate_pdf",
+      "input": {
+        "type": "lettre",
+        "filename": "lettre-atelier-sorbe-chargee-de-contenus-editoriaux.pdf",
+        "templateData": {
+          "PRENOM": "Alice",
+          "NOM": "Martin",
+          "ADRESSE": "Lyon",
+          "TELEPHONE": "",
+          "EMAIL": "alice.martin@example.com",
+          "ENTREPRISE_NOM": "Atelier Sorbe",
+          "ENTREPRISE_ADRESSE": "Lyon 7e",
+          "LIEU_DATE": "Lyon, le 20 novembre 2026",
+          "LABEL_OBJET": "Objet :",
+          "OBJET": "Candidature au poste de chargée de contenus éditoriaux (CDI)",
+          "FORMULE_APPEL": "Madame, Monsieur,",
+          "PARAGRAPHE_VOUS": "Fabriquer des carnets et des objets en papier recyclé, puis les faire vivre en ligne comme dans 40 boutiques partenaires : votre maison donne au contenu éditorial un rôle concret, celui de relier un objet artisanal à ceux qui l'achètent. C'est ce lien entre un produit soigné et sa mise en mots qui m'attire chez Atelier Sorbe, et le poste de chargée de contenus éditoriaux en est le point de rencontre.",
+          "PARAGRAPHE_MOI": "Depuis deux ans et demi, j'écris pour le web et j'anime des réseaux sociaux. Chez Orvane Cosmétiques, j'ai tenu le calendrier éditorial de trois réseaux, à raison de douze publications par semaine, et fait passer l'audience Instagram de 8 000 à 14 000 abonnés. En alternance chez Studio Teldis, j'ai rédigé la newsletter mensuelle envoyée à 6 000 contacts, avec 31 % d'ouverture, et refondu quinze fiches produit. Écrire vite et clair, puis mesurer les ouvertures et les clics pour ajuster, c'est mon quotidien.",
+          "PARAGRAPHE_NOUS": "Vos textes de site, vos fiches produit et votre newsletter, je peux les écrire et les suivre dès les premières semaines, et construire avec votre cheffe de projet un fil éditorial cohérent sur Instagram comme sur Pinterest. J'aimerais mettre cette plume et ce goût de la mesure au service de vos carnets, et serais ravie d'en échanger avec vous.",
+          "FORMULE_POLITESSE": "Dans l'attente de votre retour, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées."
+        }
+      }
+    },
+    {
+      "tool": "mcp__jfa__append_candidature",
+      "input": {
+        "date": "2026-11-20",
+        "entreprise": "Atelier Sorbe",
+        "poste": "Chargée de contenus éditoriaux",
+        "url": "",
+        "archetype": "Content / Social Media",
+        "score": "4.6",
+        "grade": "A",
+        "statut": "lettre_générée",
+        "cv_pdf": "output/alice/cv-atelier-sorbe-chargee-de-contenus-editoriaux.pdf",
+        "lettre_pdf": "output/alice/lettre-atelier-sorbe-chargee-de-contenus-editoriaux.pdf",
+        "notes": "Légitimité Fiable. Gap Pinterest (non injecté). Question Pinterest à poser à Alice. Package à préciser en entretien (statut cadre, variable, avantages)."
+      }
+    }
+  ],
+  "texte_assistant": "Pipeline terminé. Voici le récapitulatif.\n\n## Atelier Sorbe — Chargée de contenus éditoriaux (CDI, Lyon 7e)\n\n**Score : 4,6/5 — Grade A → Candidater en priorité.**\n**Légitimité : Fiable** (annonce précise, missions et fourchette salariale affichées, entreprise nommée et localisée).\n\n### Pourquoi c'est une excellente offre pour toi\n- **Archétype pile dans ta cible** : Content / Social Media (dominant), avec un volet CRM/emailing (newsletter, mesure des ouvertures/clics) — exactement ton duo rédaction + réseaux.\n- **7 compétences clés sur 8 matchées** : rédaction web et fiches produit, calendrier éditorial multi-réseaux, Instagram, newsletter/Brevo, mesure (GA4), Canva, anglais C1 là où l'offre ne demande que « lu ».\n- **Séniorité idéale** : l'offre demande 2 ans, tu en as 2 et demi.\n- **Lyon + 2 jours de télétravail** et **33–37 k€**, au-dessus du marché junior de l'archétype.\n\n### Documents générés\n- 📄 Rapport : `reports/alice/2026-11-20-atelier-sorbe-chargee-de-contenus-editoriaux.md`\n- 📄 CV : `output/alice/cv-atelier-sorbe-chargee-de-contenus-editoriaux.pdf`\n- ✉️ Lettre : `output/alice/lettre-atelier-sorbe-chargee-de-contenus-editoriaux.pdf`\n- ✅ Tracker mis à jour (statut `lettre_générée`).\n\n### Ce que la relecture a vérifié (et laissé passer)\nTous les faits sont tracés jusqu'à ton CV, tous les mots-clés ATS que tu possèdes sont présents, aucun tiret quadratin, lettre à ~187 mots. **Aucune correction nécessaire, pas de régénération.**\n\n### 👉 Une question avant d'envoyer\nL'annonce demande de tenir le **calendrier Pinterest** (en plus d'Instagram). Ton CV n'en parle pas, donc je ne l'ai **pas inventé**. \n\n**As-tu déjà utilisé Pinterest, même un peu (perso, projet d'école, veille) ?** Si oui, je l'ajoute à ton CV (avec la date, « déclaré par toi ») et je régénère ; sinon on le présente honnêtement comme un outil à prendre en main — ce n'est pas bloquant vu le reste du profil.\n\nDeux points à **garder pour l'entretien** (l'annonce ne les dit pas) : statut cadre ou non, part variable éventuelle, et les avantages (tickets-restaurant, mutuelle, intéressement).\n\nRien n'est envoyé : tu décides. Tu veux que je réponde à la question Pinterest et que je régénère, ou on en reste là ?"
+}

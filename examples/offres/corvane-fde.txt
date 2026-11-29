@@ -1,0 +1,18 @@
+entreprise: Corvane
+poste: Forward Deployed Engineer
+lieu: Paris
+domaine: ia
+---
+Corvane édite un logiciel de gestion des réclamations pour les assureurs. Nos clients
+déploient nos agents IA dans leurs propres systèmes, et c'est votre métier.
+
+Missions
+- Intégrer notre plateforme chez 4 à 6 clients par an : API, données, sécurité.
+- Construire avec eux des agents qui traitent de vrais dossiers, et mesurer ce qu'ils changent.
+- Remonter à l'équipe produit ce qui manque.
+
+Profil
+- 4 ans d'expérience en ingénierie logicielle ou data, dont une partie face aux clients.
+- Python ou TypeScript ; une première expérience avec des LLM en production.
+
+CDI, Paris, 1 à 2 jours par semaine chez les clients. 75 000 à 90 000 euros brut par an.

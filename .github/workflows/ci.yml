@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Lecture seule : la CI ne publie rien et n'utilise aucun secret.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    env:
+      # Le test qui produit un vrai PDF ne peut pas être sauté en CI : un saut
+      # serait un faux vert sur la promesse principale du projet.
+      JFA_REQUIRE_CHROMIUM: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci
+
+      - name: Chromium (rendu PDF)
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests
+        run: npm test
+
+      - name: Démo de bout en bout, hors ligne
+        # Offre d'exemple → évaluation rejouée → contrôle des faits → PDF réel
+        # → ligne de tracker, sans aucun appel réseau ni modèle.
+        run: npm run demo:check

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lettre de motivation · {{PRENOM}} {{NOM}}</title>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: 'Lora';
+    src: url('../fonts/Lora-Variable.ttf') format('truetype');
+    font-weight: 400 700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 30mm 28mm 25mm 28mm;
+  }
+
+  /* Expéditeur */
+  .expediteur {
+    margin-bottom: 20pt;
+  }
+
+  .expediteur .nom {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .expediteur .details {
+    font-size: 9.5pt;
+    color: #64748b;
+    line-height: 1.5;
+  }
+
+  /* Destinataire */
+  .destinataire {
+    text-align: right;
+    margin-bottom: 16pt;
+  }
+
+  .destinataire .entreprise {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .destinataire .details {
+    font-size: 9.5pt;
+    color: #64748b;
+  }
+
+  /* Date et lieu */
+  .date-lieu {
+    text-align: right;
+    font-size: 9.5pt;
+    color: #64748b;
+    margin-bottom: 20pt;
+  }
+
+  /* Objet */
+  .objet {
+    margin-bottom: 16pt;
+    padding-bottom: 8pt;
+    border-bottom: 1pt solid #e2e8f0;
+  }
+
+  .objet .label {
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 10pt;
+  }
+
+  .objet .contenu {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  /* Corps de la lettre */
+  .formule-appel {
+    margin-bottom: 12pt;
+  }
+
+  .corps p {
+    text-align: justify;
+    margin-bottom: 10pt;
+    color: #334155;
+  }
+
+  .corps .section-vous {
+    margin-bottom: 10pt;
+  }
+
+  .corps .section-moi {
+    margin-bottom: 10pt;
+  }
+
+  .corps .section-nous {
+    margin-bottom: 10pt;
+  }
+
+  /* Formule de politesse */
+  .politesse {
+    margin-top: 16pt;
+    margin-bottom: 24pt;
+    color: #334155;
+  }
+
+  /* Signature */
+  .signature {
+    font-family: 'Lora', 'Georgia', serif;
+    font-size: 12pt;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  @media print {
+    body { padding: 28mm 26mm 22mm 26mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="expediteur">
+  <div class="nom">{{PRENOM}} {{NOM}}</div>
+  <div class="details">
+    {{ADRESSE}}<br>
+    {{TELEPHONE}}<br>
+    {{EMAIL}}
+  </div>
+</div>
+
+<div class="destinataire">
+  <div class="entreprise">{{ENTREPRISE_NOM}}</div>
+  <div class="details">
+    {{ENTREPRISE_ADRESSE}}
+  </div>
+</div>
+
+<div class="date-lieu">
+  {{LIEU_DATE}}
+</div>
+
+<div class="objet">
+  <span class="label">{{LABEL_OBJET}}</span>
+  <span class="contenu">{{OBJET}}</span>
+</div>
+
+<div class="formule-appel">
+  {{FORMULE_APPEL}}
+</div>
+
+<div class="corps">
+  <div class="section-vous">
+    <p>{{PARAGRAPHE_VOUS}}</p>
+  </div>
+
+  <div class="section-moi">
+    <p>{{PARAGRAPHE_MOI}}</p>
+  </div>
+
+  <div class="section-nous">
+    <p>{{PARAGRAPHE_NOUS}}</p>
+  </div>
+</div>
+
+<div class="politesse">
+  <p>{{FORMULE_POLITESSE}}</p>
+</div>
+
+<div class="signature">
+  {{PRENOM}} {{NOM}}
+</div>
+
+</body>
+</html>
