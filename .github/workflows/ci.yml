@@ -21,7 +21,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Ubuntu épinglé : ubuntu-latest est passé en 26.04, où Playwright
+        # n'installe pas Chromium (« does not support chromium on ubuntu26.04 »).
+        os: [ubuntu-24.04, windows-latest]
         node: [22, 24]
     env:
       # Le test qui produit un vrai PDF ne peut pas être sauté en CI : un saut
