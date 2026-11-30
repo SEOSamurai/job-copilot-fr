@@ -24,6 +24,7 @@
 
 const TOKEN = 'À_RENSEIGNER';
 const ONGLET = 'Offres';
+const ONGLET_CALCULS = 'Calculs';
 const COL = { verdict: 1, lien: 9, postule: 10, dateCandidature: 11 };
 const RANG_VERDICT = { 'candidater': 1, 'à regarder': 2, 'à trier': 3, 'écarter': 4, 'expirée': 5 };
 
@@ -56,6 +57,7 @@ function doPost(e) {
   const lock = LockService.getDocumentLock();
   lock.waitLock(30000);
   try {
+    noterStatut(body.statut);
     const sheet = SpreadsheetApp.getActive().getSheetByName(ONGLET);
     const dernier = derniereLigne(sheet);
     const n = Math.max(dernier - 1, 0);
@@ -119,6 +121,21 @@ function trier(sheet) {
     { column: 7, ascending: false },
   ]);
   tri.clearContent();
+}
+
+/**
+ * Heure de la synchro et bilan du dernier tri, dans l'onglet caché Calculs
+ * (R2:U2). Le Dashboard en tire son bandeau d'alerte : synchro trop ancienne
+ * (scan pas lancé) ou notation en échec (session expirée…).
+ */
+function noterStatut(statut) {
+  const calculs = SpreadsheetApp.getActive().getSheetByName(ONGLET_CALCULS);
+  if (!calculs) return;
+  const s = statut || {};
+  calculs.getRange('R1:U2').setValues([
+    ['Dernière synchro', 'Notation', 'Détail', 'Date du tri'],
+    [new Date(), s.statut || 'inconnu', s.detail || '', s.date ? new Date(s.date) : ''],
+  ]);
 }
 
 /** Dernière ligne remplie de la colonne Lien (les cases à cocher vides ne comptent pas). */

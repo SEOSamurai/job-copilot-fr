@@ -79,3 +79,12 @@ test('parseScores: verdict absent → déduit du score', () => {
   const s = parseScores('[{"i":0,"score":4},{"i":1,"score":3,"verdict":""},{"i":2,"score":2}]', 3);
   assert.deepEqual(s.map(x => x.verdict), ['candidater', 'à regarder', 'écarter']);
 });
+
+test('statutNotation : ok, partiel, echec, détail lisible', async () => {
+  const { statutNotation } = await import('../triage.mjs');
+  assert.deepEqual(statutNotation(0, 0, null), { statut: 'ok', detail: '' });
+  assert.deepEqual(statutNotation(8, 8, null), { statut: 'ok', detail: '' });
+  assert.equal(statutNotation(20, 10, 'timeout').statut, 'partiel');
+  const e = statutNotation(8, 0, 'Failed to authenticate: OAuth session expired');
+  assert.deepEqual(e, { statut: 'echec', detail: 'session Claude expirée' });
+});

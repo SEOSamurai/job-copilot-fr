@@ -9,7 +9,7 @@ that your source CV does not contain.
 
 ![The offline demo: click "Évaluer" on an example offer, the recorded evaluation flags a hidden instruction aimed at AI, then the CV and cover letter PDFs appear.](docs/demo.gif)
 
-[![CI](https://github.com/benjaminberes-bp/job-copilot-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/benjaminberes-bp/job-copilot-fr/actions/workflows/ci.yml)
+[![CI](https://github.com/SEOSamurai/job-copilot-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/SEOSamurai/job-copilot-fr/actions/workflows/ci.yml)
 
 ## Why I built it
 
@@ -85,7 +85,7 @@ Reasons and rejected options: [docs/decisions.md](docs/decisions.md).
 Needs Node 22 or later.
 
 ```bash
-git clone https://github.com/benjaminberes-bp/job-copilot-fr.git
+git clone https://github.com/SEOSamurai/job-copilot-fr.git
 cd job-copilot-fr
 npm ci
 npx playwright install chromium

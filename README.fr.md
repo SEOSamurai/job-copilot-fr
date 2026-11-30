@@ -10,7 +10,7 @@ votre CV source ne contient pas.
 
 ![La démo hors ligne : un clic sur « Évaluer » devant une offre d'exemple, l'évaluation enregistrée repère une instruction cachée destinée aux IA, puis le CV et la lettre apparaissent en PDF.](docs/demo.gif)
 
-[![CI](https://github.com/benjaminberes-bp/job-copilot-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/benjaminberes-bp/job-copilot-fr/actions/workflows/ci.yml)
+[![CI](https://github.com/SEOSamurai/job-copilot-fr/actions/workflows/ci.yml/badge.svg)](https://github.com/SEOSamurai/job-copilot-fr/actions/workflows/ci.yml)
 
 ## Pourquoi je l'ai construit
 
@@ -89,7 +89,7 @@ Raisons et options écartées : [docs/decisions.md](docs/decisions.md) (en angla
 Il faut Node 22 ou plus récent.
 
 ```bash
-git clone https://github.com/benjaminberes-bp/job-copilot-fr.git
+git clone https://github.com/SEOSamurai/job-copilot-fr.git
 cd job-copilot-fr
 npm ci
 npx playwright install chromium

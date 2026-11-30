@@ -23,6 +23,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveProfile } from './profiles.mjs';
+import { STATUT_FILE } from './triage.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const CONFIG_FILE = join(__dirname, 'config', 'sheet-sync.local.json');
@@ -77,7 +78,10 @@ export async function syncProfil(slug, cible, { dry = false, _fetch = fetch } = 
   const pipeline = existsSync(profile.pipelineFile) ? await readFile(profile.pipelineFile, 'utf-8') : '';
   const offres = avecDateDeReperage(offresDuTriage(await readFile(triageFile, 'utf-8')), pipeline);
   const expirees = liensExpires(pipeline);
-  if (dry) return { slug, offres: offres.length, expirees: expirees.length, dry: true };
+  // Bilan du dernier tri (triage.mjs) : le sheet affiche une alerte s'il a échoué.
+  const statutFile = join(profile.dir, STATUT_FILE);
+  const statut = existsSync(statutFile) ? JSON.parse(await readFile(statutFile, 'utf-8')) : null;
+  if (dry) return { slug, offres: offres.length, expirees: expirees.length, statut: statut?.statut, dry: true };
 
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), 120000);
@@ -86,7 +90,7 @@ export async function syncProfil(slug, cible, { dry = false, _fetch = fetch } = 
     const rep = await _fetch(cible.url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token: cible.token, offres, expirees }),
+      body: JSON.stringify({ token: cible.token, offres, expirees, statut }),
       redirect: 'follow',
       signal: ac.signal,
     });

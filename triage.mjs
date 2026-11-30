@@ -77,6 +77,21 @@ export function cleOffre(entreprise, poste) {
   return `${norme(entreprise)}|${norme(poste)}`;
 }
 
+export const STATUT_FILE = 'triage-status.json';
+
+/**
+ * Bilan d'un run de notation : `ok` (tout noté, ou rien à noter), `partiel`
+ * (une partie notée), `echec` (rien noté alors qu'il y avait à noter). Le
+ * détail est lisible par une personne non technique. PURE.
+ */
+export function statutNotation(aNoter, notees, erreur) {
+  if (!aNoter || notees >= aNoter) return { statut: 'ok', detail: '' };
+  const detail = !erreur ? 'notation incomplète'
+    : /oauth|authenticat|login|abonnement/i.test(erreur) ? 'session Claude expirée'
+      : String(erreur).slice(0, 80);
+  return { statut: notees === 0 ? 'echec' : 'partiel', detail };
+}
+
 /** Pré-filtre sur l'intitulé. Rend la raison d'exclusion, ou null. PURE. */
 export function exclusionTitre(poste) {
   const m = EXCLUS_TITRE.find(re => re.test(poste || ''));
@@ -276,6 +291,7 @@ async function triagePourProfil(profile, { max = MAX_PAR_PROFIL, dry = false, ac
 
   const profilMd = await readFile(profile.profilMd, 'utf-8');
   const notees = [];
+  let erreur = null;
   for (let i = 0; i < aNoter.length; i += LOT) {
     const lot = aNoter.slice(i, i + LOT);
     for (const o of lot) o.description = await recupererDescription(o, { actives });
@@ -288,6 +304,7 @@ async function triagePourProfil(profile, { max = MAX_PAR_PROFIL, dry = false, ac
       scores = parseScores(await appelModele(buildPrompt(profilMd, lot)), lot.length);
     } catch (e) {
       console.error(`  ✗ lot ${i / LOT + 1} non noté : ${e.message}`);
+      erreur ??= e.message;
       if (/abonnement|login|authenticat/i.test(e.message)) break;
       continue;
     }
@@ -299,6 +316,11 @@ async function triagePourProfil(profile, { max = MAX_PAR_PROFIL, dry = false, ac
     console.log(`  ✓ lot ${i / LOT + 1} noté (${notees.length}/${aNoter.length})`);
   }
   if (dry) return { notees: 0, top: 0 };
+
+  // Statut du run, relu par sheet-sync.mjs pour alerter dans le Google Sheet :
+  // sans lui, un tri en panne (session expirée) passe inaperçu.
+  const statut = { date: new Date().toISOString(), aNoter: aNoter.length, notees: notees.length, ...statutNotation(aNoter.length, notees.length, erreur) };
+  await writeFile(join(profile.dir, STATUT_FILE), JSON.stringify(statut, null, 2) + '\n', 'utf-8');
 
   if (lignes.length) {
     await appendFile(triageFile, lignes.map(l => l.map(v => String(v ?? '').replace(/[\t\n]/g, ' ')).join('\t')).join('\n') + '\n', 'utf-8');
